@@ -1,0 +1,29 @@
+@page
+@model ExpensesIndexModel
+@{
+    ViewData["Title"] = "Expenses";
+}
+<h2>My Expenses</h2>
+<p><a class="btn btn-primary" asp-page="Create">Add Expense</a></p>
+@if (!string.IsNullOrEmpty(Model.Error)) {
+  <div class="alert alert-warning">@Model.Error</div>
+} else {
+  <table class="table table-striped">
+    <thead><tr><th>Date</th><th>Category</th><th class="text-end">Amount</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var e in Model.Items) {
+      <tr>
+        <td>@e.Date.ToString("yyyy-MM-dd")</td>
+        <td>@e.Category?.Name</td>
+        <td class="text-end">@e.Amount.ToString("0.00")</td>
+        <td>@e.Description</td>
+        <td>
+          <a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@e.Id">Edit</a>
+          <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@e.Id">Delete</a>
+        </td>
+      </tr>
+    }
+    </tbody>
+  </table>
+  <p><strong>Total:</strong> @Model.Total.ToString("0.00")</p>
+}

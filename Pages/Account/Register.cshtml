@@ -1,0 +1,29 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+<h2>Create New Account</h2>
+<div class="row">
+  <div class="col-md-6">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input asp-for="Username" class="form-control" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" type="email" class="form-control" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+      </div>
+      <button class="btn btn-primary" type="submit">Register</button>
+      <a class="btn btn-secondary ms-2" asp-page="Login">Back to Login</a>
+      @if (!string.IsNullOrEmpty(Model.ErrorMessage)) {
+        <div class="alert alert-danger mt-2">@Model.ErrorMessage</div>
+      }
+    </form>
+  </div>
+</div>

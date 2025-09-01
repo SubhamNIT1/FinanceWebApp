@@ -1,0 +1,54 @@
+@page
+@model ReportsModel
+@{
+    ViewData["Title"] = "Expense Reports";
+}
+
+<h2>Expense Report</h2>
+
+<form method="get" class="row g-3">
+    <div class="col-md-4">
+        <label for="fromDate" class="form-label">From Date</label>
+        <input type="date" id="fromDate" name="fromDate" class="form-control" value="@Model.FromDate?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-4">
+        <label for="toDate" class="form-label">To Date</label>
+        <input type="date" id="toDate" name="toDate" class="form-control" value="@Model.ToDate?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary me-2">Generate Report</button>
+        <a class="btn btn-outline-secondary" asp-page="/Expenses/Index">Back to Expenses</a>
+    </div>
+</form>
+
+@if (Model.Expenses != null && Model.Expenses.Any())
+{
+    <h3 class="mt-4">Results</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th class="text-end">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var exp in Model.Expenses)
+        {
+            <tr>
+                <td>@exp.Date.ToString("yyyy-MM-dd")</td>
+                <td>@exp.Category?.Name</td>
+                <td>@exp.Description</td>
+                <td class="text-end">@exp.Amount.ToString("0.00")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <p><strong>Total:</strong> @Model.TotalAmount.ToString("0.00")</p>
+}
+else if (Model.FromDate.HasValue || Model.ToDate.HasValue)
+{
+    <div class="alert alert-info mt-3">No expenses found in the selected range.</div>
+}

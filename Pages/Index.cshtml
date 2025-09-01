@@ -1,0 +1,15 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+<div class="p-4 mb-4 bg-light rounded-3">
+  <h1 class="display-6">Finance Management System</h1>
+  <p class="lead">Login or create a new account.</p>
+  <a class="btn btn-primary" asp-page="/Account/Login">Login</a>
+  <a class="btn btn-outline-secondary" asp-page="/Account/Register">Register</a>
+</div>
+@if (Model.IsLoggedIn) {
+  <h3>Quick Totals</h3>
+  <p><strong>Total expenses:</strong> @Model.TotalAmount.ToString("0.00")</p>
+}
